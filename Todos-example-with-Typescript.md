@@ -2,7 +2,9 @@
 import React from 'react'
 import store, { withStore, StringStore } from '@francoisv/react-store'
 
-const todos = store.Array<string>('Buy milk')
+const { array, string } = store
+
+const todos = array<string>('Buy milk')
 
 const TodosView = withStore(todos)(() => (
   <ul>
@@ -18,7 +20,7 @@ interface AddTodoProps {
   todo: StringStore
 }
 
-const AddTodo = withStore(() => ({ todo: store.string() }))((props: AddTodoProps) => (
+const AddTodo = withStore(() => ({ todo: string() }))((props: AddTodoProps) => (
   <form>
     <input
       value={ store.get(props.todo) }
