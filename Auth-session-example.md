@@ -7,11 +7,6 @@ const createStore = () => ({
 
 const stores = createStore()
 
-const login = async (name) => {
-  const user = await loginOperation(name)
-  await store.set(store.user, user
-}
-
 const { user, newUser, logginIn } = stores
 
 const onSubmit = async () => {
