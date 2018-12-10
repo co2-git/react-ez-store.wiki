@@ -1,5 +1,9 @@
 ```jsx
-const createStore = () => ({ user: null, newUser: store.string(), logginIn: store.boolean(false) })
+const createStore = () => ({
+  user: null,
+  newUser: store.string(),
+  logginIn: store.boolean(false)
+})
 
 const stores = createStore()
 
@@ -22,7 +26,10 @@ const Login = withStore(user, newUser)(() => (
     { user !== null && <div>Welcome back { user.name }</div> }
     { user === null && (
       <form onSubmit={ onSubmit } disabled={ store.isTrue(logginIn) }>
-        <input value={ store.get(newUser) } onChange={ event => store.set(newUser, event.target.value) } />
+        <input
+          value={ store.get(newUser) }
+          onChange={ event => store.set(newUser, event.target.value) }
+        />
       </form>
     ) }
   </div>
